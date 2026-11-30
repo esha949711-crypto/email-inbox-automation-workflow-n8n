@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered daily email summary automation using n8n, Gmail and OpenAI.">
+  <title>MailMind AI | Daily Email Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a href="#home" class="brand">
+        <div class="brand-icon">M</div>
+        <div>
+          <strong>MailMind<span>AI</span></strong>
+          <small>EMAIL INTELLIGENCE</small>
+        </div>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a href="#home" class="nav-link active">
+          <span>⌂</span> Overview
+        </a>
+        <a href="#workflow" class="nav-link">
+          <span>◇</span> Automation Flow
+        </a>
+        <a href="#features" class="nav-link">
+          <span>✧</span> Features
+        </a>
+        <a href="#demo" class="nav-link">
+          <span>▤</span> Email Summary Demo
+        </a>
+        <a href="#technology" class="nav-link">
+          <span>⌘</span> Technology
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-card">
+          <div class="mini-orb">✦</div>
+          <h4>Work smarter.</h4>
+          <p>Let AI organize your inbox while you focus on important work.</p>
+          <a href="#workflow">Explore workflow →</a>
+        </div>
+        <div class="profile">
+          <div class="avatar">AI</div>
+          <div>
+            <strong>MailMind Project</strong>
+            <small>n8n Automation</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> Daily Email Intelligence</div>
+        <div class="top-actions">
+          <span class="system-label"><i></i> AI AUTOMATION PROJECT</span>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+        </div>
+      </header>
+
+      <section class="hero section" id="home">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="sparkle">✦</span> INTELLIGENT EMAIL MANAGEMENT</div>
+          <h1>Your inbox.<br><span>Under control.</span></h1>
+          <p class="hero-description">
+            An AI-powered email automation system that collects your
+            latest emails, understands important information and delivers
+            a concise daily inbox summary.
+          </p>
+          <div class="hero-buttons">
+            <a href="#workflow" class="primary-btn">Explore Automation <span>↗</span></a>
+            <a href="#demo" class="secondary-btn">View AI Demo</a>
+          </div>
+          <div class="hero-note">
+            <span class="live-dot"></span>
+            Powered by n8n + Gmail + OpenAI
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-glow"></div>
+          <div class="email-window">
+            <div class="window-top">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>INBOX INTELLIGENCE</span>
+              <span class="window-menu">•••</span>
+            </div>
+            <div class="mail-heading">
+              <div>
+                <small>DAILY EMAIL REPORT</small>
+                <h3>Your inbox, simplified.</h3>
+              </div>
+              <div class="mail-icon">✉</div>
+            </div>
+            <div class="mail-stats">
+              <div><strong>24h</strong><small>TIME WINDOW</small></div>
+              <div><strong>AI</strong><small>SMART ANALYSIS</small></div>
+              <div><strong>01</strong><small>DAILY REPORT</small></div>
+            </div>
+            <div class="mail-line"></div>
+            <div class="mail-item">
+              <span class="mail-dot purple"></span>
+              <div><strong>Important messages</strong><small>Prioritize what matters</small></div>
+              <span class="mail-arrow">↗</span>
+            </div>
+            <div class="mail-item">
+              <span class="mail-dot blue"></span>
+              <div><strong>AI-generated insights</strong><small>Understand your inbox faster</small></div>
+              <span class="mail-arrow">↗</span>
+            </div>
+            <div class="mail-item">
+              <span class="mail-dot green"></span>
+              <div><strong>Email delivery</strong><small>Summary sent through Gmail</small></div>
+              <span class="mail-arrow">↗</span>
+            </div>
+            <div class="ai-footer"><span>✦</span> Intelligent automation, every morning</div>
+          </div>
+          <div class="floating-chip chip-top">✦ AI Powered</div>
+          <div class="floating-chip chip-bottom"><span class="live-dot"></span> Daily workflow</div>
+        </div>
+      </section>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-icon purple-bg">◷</span>
+          <small>EXECUTION FREQUENCY</small>
+          <h3>Daily</h3>
+          <p>Every morning</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon blue-bg">✉</span>
+          <small>EMAIL COLLECTION</small>
+          <h3>24 Hours</h3>
+          <p>Recent inbox messages</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon green-bg">✧</span>
+          <small>INTELLIGENCE</small>
+          <h3>OpenAI</h3>
+          <p>AI-powered summarization</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon orange-bg">↗</span>
+          <small>FINAL OUTPUT</small>
+          <h3>Gmail</h3>
+          <p>Delivered email summary</p>
+        </div>
+      </section>
+
+      <section class="section workflow-section" id="workflow">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">AUTOMATION ARCHITECTURE</div>
+            <h2>How the system works</h2>
+            <p>Five connected stages transform incoming emails into a useful daily report.</p>
+          </div>
+          <span class="section-tag">05 WORKFLOW NODES</span>
+        </div>
+
+        <div class="workflow-board">
+          <div class="flow-node">
+            <div class="node-icon schedule">◷</div>
+            <span class="node-number">01 / TRIGGER</span>
+            <h3>Every Morning</h3>
+            <p>Schedule Trigger</p>
+            <span class="node-detail">Starts the automation daily</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="node-icon gmail">M</div>
+            <span class="node-number">02 / COLLECTION</span>
+            <h3>Get Last 24h Emails</h3>
+            <p>Gmail · Get All Messages</p>
+            <span class="node-detail">Collects recent emails</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="node-icon combine">≋</div>
+            <span class="node-number">03 / PROCESSING</span>
+            <h3>Combine Emails</h3>
+            <p>Combine Node</p>
+            <span class="node-detail">Combines email information</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node featured-node">
+            <div class="node-icon ai">✧</div>
+            <span class="node-number">04 / AI ANALYSIS</span>
+            <h3>Write Inbox Summary</h3>
+            <p>AI Processing</p>
+            <span class="node-detail">Generates a readable summary</span>
+            <div class="model-connection">↘ OpenAI Model</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="node-icon gmail">M</div>
+            <span class="node-number">05 / DELIVERY</span>
+            <h3>Send Summary</h3>
+            <p>Gmail · Send Message</p>
+            <span class="node-detail">Delivers the final report</span>
+          </div>
+        </div>
+
+        <div class="workflow-caption">
+          <span>✦</span>
+          The OpenAI Model is connected to the AI summary stage as its language model.
+        </div>
+      </section>
+
+      <section class="section features-section" id="features">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">SYSTEM CAPABILITIES</div>
+            <h2>Designed for a smarter inbox</h2>
+            <p>Useful automation features built around your daily email routine.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">◷</div>
+            <h3>Scheduled Execution</h3>
+            <p>Automatically starts every morning using the configured n8n schedule trigger.</p>
+            <span>01 — AUTOMATION</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✉</div>
+            <h3>Email Collection</h3>
+            <p>Retrieves messages from the previous 24-hour period through Gmail.</p>
+            <span>02 — DATA COLLECTION</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✧</div>
+            <h3>AI Summarization</h3>
+            <p>Uses the connected OpenAI language model to create a concise inbox summary.</p>
+            <span>03 — INTELLIGENCE</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">↗</div>
+            <h3>Automatic Delivery</h3>
+            <p>Sends the generated summary through the configured Gmail account.</p>
+            <span>04 — COMMUNICATION</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">INTERACTIVE PREVIEW</div>
+            <h2>Experience an AI inbox report</h2>
+            <p>Explore an illustrative example of the type of summary this automation can produce.</p>
+          </div>
+          <span class="demo-tag">SAMPLE DATA</span>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-controls">
+            <div class="demo-control-icon">✧</div>
+            <h3>Daily Inbox Intelligence</h3>
+            <p>Preview a sample AI-generated email digest. This demo uses illustrative content, not your actual Gmail inbox.</p>
+            <button id="generateBtn" class="primary-btn generate-btn">Generate Sample Summary <span>✦</span></button>
+            <div class="demo-status" id="demoStatus">Ready to preview</div>
+          </div>
+          <div class="summary-window">
+            <div class="summary-top">
+              <span>✉ &nbsp; DAILY INBOX REPORT</span>
+              <span class="sample-label">EXAMPLE</span>
+            </div>
+            <div class="summary-content" id="summaryContent">
+              <div class="summary-placeholder">
+                <div class="placeholder-icon">✧</div>
+                <h3>Your inbox overview</h3>
+                <p>Click "Generate Sample Summary" to explore an example daily email digest.</p>
+              </div>
+            </div>
+            <div class="summary-bottom">MailMind AI <span>Illustrative preview only</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section technology-section" id="technology">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TECHNOLOGY STACK</div>
+            <h2>Connected technologies</h2>
+            <p>Each service contributes a different part of the automation process.</p>
+          </div>
+        </div>
+        <div class="technology-grid">
+          <div class="tech-card"><div class="tech-symbol n8n-symbol">n</div><div><h3>n8n</h3><p>Workflow orchestration</p></div><span>01</span></div>
+          <div class="tech-card"><div class="tech-symbol gmail-symbol">M</div><div><h3>Gmail</h3><p>Email collection and delivery</p></div><span>02</span></div>
+          <div class="tech-card"><div class="tech-symbol openai-symbol">✳</div><div><h3>OpenAI</h3><p>Language model and summarization</p></div><span>03</span></div>
+          <div class="tech-card"><div class="tech-symbol web-symbol">⌘</div><div><h3>HTML / CSS / JS</h3><p>Project presentation interface</p></div><span>04</span></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="brand footer-brand"><div class="brand-icon">M</div><strong>MailMind<span>AI</span></strong></div>
+        <p>Intelligent automation for a more organized inbox.</p>
+        <span>© 2026 MailMind AI · n8n Automation Project</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
