@@ -1,0 +1,206 @@
+{
+  "name": "email inbox summary",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "44a57c09-d351-4056-ba11-083b9debede1",
+      "name": "Every Morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "filters": {
+          "q": "-from:me",
+          "readStatus": "both",
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}"
+        }
+      },
+      "id": "d3446348-1394-4d08-87c3-f23cc02f311e",
+      "name": "Get Last 24h Emails",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        112
+      ],
+      "alwaysOutputData": true,
+      "webhookId": "06864837-7044-4c6f-876a-51bd7c563584",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ijry5vKai7zsGVgC",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "emails",
+        "include": "specifiedFields",
+        "fieldsToInclude": "From, Subject, snippet",
+        "options": {}
+      },
+      "id": "77224d20-dd1f-4a7e-8b2b-f95c406683f2",
+      "name": "Combine Emails",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        448,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here are the emails I received in the last 24 hours (sender, subject, preview). Ignore empty entries.\n\n{{ JSON.stringify($json.emails.filter(e => e.Subject || e.From)) }}\n\nWrite a short daily inbox digest as simple HTML (use <h3>, <ul>, <li>, <b> only, no <html> or <body> tags). Start with a one-line overview with the number of emails. Then a section \"Needs your attention\" for emails that ask for a reply, action or have a deadline, and a section \"Everything else\" with one short line per email. If there are no emails, just say the inbox was quiet.",
+        "batching": {}
+      },
+      "id": "1515194c-aaa4-4e90-a55c-3a08d500b10c",
+      "name": "Write Inbox Summary",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5.4-mini",
+          "cachedResultName": "gpt-5.4-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "5cf8fa8e-b6ed-4bd2-b055-fbcc8536f8fa",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        336
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "Gateway credits",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "e38949711@gmail.com",
+        "subject": "=Your inbox summary for {{ $now.toFormat(\"d LLL yyyy\") }}",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5d3a7268-3031-435c-8a14-571a5327a79d",
+      "name": "Send Summary",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        112
+      ],
+      "webhookId": "3ae15cdf-9938-4f80-9b41-aa88d9d15f3e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ijry5vKai7zsGVgC",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every Morning": {
+      "main": [
+        [
+          {
+            "node": "Get Last 24h Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Last 24h Emails": {
+      "main": [
+        [
+          {
+            "node": "Combine Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Emails": {
+      "main": [
+        [
+          {
+            "node": "Write Inbox Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Inbox Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write Inbox Summary",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f9e77136-9183-4cde-84bb-4aa7dbb3c50a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "20953e5e1fe34ae7864e4b79b6bbd3aba52a3d6637b3972b0bd5b061b25f9a28"
+  },
+  "nodeGroups": [],
+  "id": "dK9zXnQH46tBh2bN",
+  "tags": []
+}
